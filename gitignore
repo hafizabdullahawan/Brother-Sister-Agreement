@@ -1,0 +1,40 @@
+# ==========================================================================
+# .gitignore — Brother–Sister Lifetime Agreement (static site)
+# ==========================================================================
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (in case a build step / linter is added later)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Env / secrets
+.env
+.env.local
+
+# Build output (if a bundler is introduced later)
+dist/
+build/
+.cache/
+
+# Zipped/archived exports
+*.zip
+
+# Local-only asset drafts (keep real, final assets committed)
+assets/**/*.tmp
+assets/**/.gitkeep-ignore

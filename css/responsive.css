@@ -1,0 +1,35 @@
+/* ==========================================================================
+   RESPONSIVE — breakpoint refinements
+   Base styles are mobile-friendly already (fluid clamp() typography/spacing).
+   This file handles structural changes at specific breakpoints.
+   ========================================================================== */
+
+/* Large monitors — cap line lengths & scale up ornamentation */
+@media (min-width: 1600px) {
+  .wrap { max-width: 1320px; }
+  .certificate-frame { padding: 5.5rem; }
+}
+
+/* Laptop */
+@media (max-width: 1180px) {
+  .grid-cards--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .certificate-frame { padding: 2.25rem; }
+  .signature-block { gap: var(--space-md); }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .navbar__mark { font-size: 1.3rem; }
+  .seal { --seal-size: 150px; }
+  .certificate-frame::before { inset: 8px; }
+  .section__head { margin-bottom: var(--space-md); }
+}
+
+/* Short viewports (landscape phones) */
+@media (max-height: 480px) {
+  .loader__paper { aspect-ratio: 16/9; }
+}

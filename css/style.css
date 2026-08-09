@@ -1,0 +1,263 @@
+/* ==========================================================================
+   STYLE — aggregator + section-specific rules
+   Import order matters: tokens -> reset -> type -> layout -> components ->
+   animation keyframes -> section-specific -> responsive (last, so it wins).
+   ========================================================================== */
+
+@import url('variables.css');
+@import url('reset.css');
+@import url('typography.css');
+@import url('layout.css');
+@import url('components.css');
+@import url('animations.css');
+
+html { background: var(--color-bg); }
+body { overflow-x: clip; cursor: none; }
+@media (hover: none), (pointer: coarse) { body { cursor: auto; } }
+
+main { position: relative; }
+
+/* ---------------------------------------------------------------------- */
+/* HERO                                                                    */
+/* ---------------------------------------------------------------------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--gradient-hero);
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-lg);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: var(--z-content);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero__figures {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 6vw, 4rem);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__figure { width: clamp(70px, 12vw, 120px); }
+.hero__heart { width: clamp(46px, 7vw, 70px); color: var(--color-pink); }
+
+.hero__eyebrow { margin-bottom: var(--space-2xs); }
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-display);
+  color: var(--color-blue-deep);
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--color-pink-deep);
+}
+
+.hero__sub {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.hero__cta {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.hero__scroll-cue .line { width: 1px; height: 34px; background: linear-gradient(var(--color-gold), transparent); }
+
+/* ---------------------------------------------------------------------- */
+/* CERTIFICATE INTRO                                                       */
+/* ---------------------------------------------------------------------- */
+.cert-intro__frame { text-align: center; }
+.cert-intro__seal-mini {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--gradient-seal);
+  margin-inline: auto;
+  margin-bottom: var(--space-sm);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-pink-glow);
+}
+.cert-intro__seal-mini svg { width: 30px; height: 30px; }
+.cert-intro__id {
+  margin-top: var(--space-md);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+}
+.cert-intro__id b { color: var(--color-blue-deep); font-weight: 600; }
+
+/* ---------------------------------------------------------------------- */
+/* PREAMBLE                                                                 */
+/* ---------------------------------------------------------------------- */
+.preamble { background: var(--color-cream); }
+.preamble__text {
+  font-family: var(--font-subheading);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  line-height: 1.85;
+  color: var(--color-ink);
+  text-align: center;
+}
+.preamble__text .drop {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: 4.2rem;
+  line-height: 0.8;
+  padding: 0.1em 0.12em 0 0;
+  color: var(--color-pink-deep);
+}
+
+/* ---------------------------------------------------------------------- */
+/* PERSON SECTIONS (Brother / Sister)                                      */
+/* ---------------------------------------------------------------------- */
+.person__portrait {
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.person__portrait svg { width: 100%; height: 100%; }
+
+.person--brother .person__portrait { background: linear-gradient(160deg, #E7ECFB, #C9D4F2); }
+.person--sister .person__portrait { background: linear-gradient(160deg, #FFE3ED, #FFC7DC); }
+
+.person__tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+}
+
+.person__name {
+  margin-top: var(--space-sm);
+}
+
+.person__traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: var(--space-sm);
+}
+
+.person__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--border-hairline);
+}
+.person__stat b {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  color: var(--color-blue-deep);
+}
+.person__stat span {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+/* ---------------------------------------------------------------------- */
+/* DECLARATION                                                             */
+/* ---------------------------------------------------------------------- */
+.declaration { background: var(--color-cream); text-align: center; }
+.declaration__ring {
+  width: 120px; height: 120px;
+  margin-inline: auto var(--space-sm);
+}
+
+/* ---------------------------------------------------------------------- */
+/* RIGHTS / PROMISES LISTS                                                  */
+/* ---------------------------------------------------------------------- */
+.list-section__head { text-align: left; align-items: flex-start; margin-bottom: var(--space-md); }
+
+/* ---------------------------------------------------------------------- */
+/* PRAYER                                                                    */
+/* ---------------------------------------------------------------------- */
+.prayer {
+  background: var(--gradient-ribbon-blue);
+  color: var(--color-white);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  margin-inline: clamp(1rem, 4vw, 3rem);
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 6vw, 4rem);
+  position: relative;
+  overflow: hidden;
+}
+.prayer h2, .prayer .eyebrow { color: var(--color-gold-light); }
+.prayer .eyebrow::before, .prayer .eyebrow::after { background: var(--color-gold-light); }
+.prayer p { color: rgba(255,255,255,0.88); font-size: var(--fs-lead); max-width: 680px; margin-inline: auto; }
+.prayer__stars { position: absolute; inset: 0; }
+
+/* ---------------------------------------------------------------------- */
+/* FINAL DECLARATION                                                        */
+/* ---------------------------------------------------------------------- */
+.final-decl { text-align: center; }
+.final-decl__text {
+  max-width: 720px;
+  margin-inline: auto;
+  font-family: var(--font-subheading);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------------- */
+/* SIGNATURES                                                               */
+/* ---------------------------------------------------------------------- */
+.signatures { background: var(--color-cream); }
+.signature-date { text-align: center; margin-top: var(--space-lg); color: var(--color-ink-soft); font-size: var(--fs-small); letter-spacing: 0.08em;}
+
+/* ---------------------------------------------------------------------- */
+/* LIFETIME SEAL                                                            */
+/* ---------------------------------------------------------------------- */
+.seal-section { text-align: center; }
+.seal-section__hint { margin-top: var(--space-sm); font-size: var(--fs-small); color: var(--color-ink-soft); }
+
+/* ---------------------------------------------------------------------- */
+/* FOOTER decorative divider                                                */
+/* ---------------------------------------------------------------------- */
+.footer__nav { display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-sm); }
+.footer__nav a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); }
+.footer__nav a:hover { color: var(--color-pink-deep); }
+
+@import url('responsive.css');

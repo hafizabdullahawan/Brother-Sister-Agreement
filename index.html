@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Official Brother–Sister Lifetime Agreement</title>
+<meta name="description" content="A cinematic, interactive certificate celebrating the lifelong bond between brother and sister.">
+<meta name="theme-color" content="#FFF9F4">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================ -->
+<!-- CUSTOM CURSOR                                                  -->
+<!-- ============================================================ -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#FF4D88" stroke-width="1.6">
+    <path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.4 4A5 5 0 0 1 12 7a5 5 0 0 1 6.6-3 5.4 5.4 0 0 1 3.4 7.7C19.5 16.4 12 21 12 21Z"/>
+  </svg>
+</div>
+<div class="cursor__dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!-- 1. LOADING SCREEN                                              -->
+<!-- ============================================================ -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading experience">
+  <div class="loader__paper" id="loaderPaper">
+    <span class="loader__title" id="loaderTitle">Bound for Life</span>
+    <div class="loader__seal" id="loaderSeal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M12 21s-7-4.3-9.3-8.7C1.2 9 2.6 5.8 5.6 5.3A4.7 4.7 0 0 1 12 8a4.7 4.7 0 0 1 6.2-2.8c3 .8 4.2 4 2.6 7C18.9 16.6 12 21 12 21Z" stroke="currentColor"/></svg>
+    </div>
+  </div>
+  <div class="loader__percent" id="loaderPercent">0%</div>
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCROLL PROGRESS                                                -->
+<!-- ============================================================ -->
+<div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+
+<!-- ============================================================ -->
+<!-- NAVBAR                                                         -->
+<!-- ============================================================ -->
+<header class="navbar" id="navbar">
+  <a href="#hero" class="navbar__mark">B &amp; S</a>
+  <nav class="navbar__links" id="navLinks" aria-label="Section navigation">
+    <a class="navbar__link" data-nav href="#certificate">Certificate</a>
+    <a class="navbar__link" data-nav href="#brother">Brother</a>
+    <a class="navbar__link" data-nav href="#sister">Sister</a>
+    <a class="navbar__link" data-nav href="#rights">Rights</a>
+    <a class="navbar__link" data-nav href="#clauses">Clauses</a>
+    <a class="navbar__link" data-nav href="#signatures">Signatures</a>
+    <a class="navbar__link" data-nav href="#seal">Seal It</a>
+  </nav>
+  <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ -->
+  <!-- 2. HERO                                                        -->
+  <!-- ============================================================ -->
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="bg-layer" id="heroParticles" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="hero__figures">
+        <svg class="hero__figure" data-hero-figure="brother" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="150" rx="42" ry="8" fill="#21409A" opacity="0.08"/>
+          <path d="M60 20a20 20 0 1 1 0 40 20 20 0 0 1 0-40Z" fill="#21409A"/>
+          <path d="M22 140c2-32 16-52 38-52s36 20 38 52c-24 14-52 14-76 0Z" fill="#2C4CB0"/>
+        </svg>
+        <svg class="hero__heart js-heartbeat" viewBox="0 0 32 28" fill="#FF4D88" aria-hidden="true">
+          <path d="M16 27S1 17.6 1 8.9C1 3.9 5 0 9.7 0 12.6 0 15 1.6 16 4c1-2.4 3.4-4 6.3-4C27 0 31 3.9 31 8.9 31 17.6 16 27 16 27Z"/>
+        </svg>
+        <svg class="hero__figure" data-hero-figure="sister" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="150" rx="42" ry="8" fill="#FF4D88" opacity="0.08"/>
+          <path d="M60 20a20 20 0 1 1 0 40 20 20 0 0 1 0-40Z" fill="#C9296A"/>
+          <path d="M18 140c1-16 4-28 12-38-6 20-4 36 4 38 4-24 2-44 26-44s22 20 26 44c8-2 10-18 4-38 8 10 11 22 12 38-26 16-58 16-84 0Z" fill="#FF4D88"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow hero__eyebrow" data-reveal>Est. Forever &mdash; Renewed Every Day</p>
+      <h1 class="hero__title display" data-split-title>The Official <em>Brother–Sister</em> <br>Lifetime Agreement</h1>
+      <p class="lead hero__sub" data-reveal>A binding, unbreakable, mostly-serious contract between two people who somehow still like each other after sharing a childhood.</p>
+
+      <div class="hero__cta" data-reveal>
+        <a href="#certificate" class="btn btn--primary" data-magnetic>Read the Certificate</a>
+        <a href="#seal" class="btn btn--ghost" data-magnetic>Skip to the Seal</a>
+      </div>
+    </div>
+
+    <a href="#certificate" class="hero__scroll-cue" aria-label="Scroll to next section">
+      <span>Scroll</span>
+      <span class="line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3. CERTIFICATE INTRODUCTION                                    -->
+  <!-- ============================================================ -->
+  <section class="section" id="certificate" aria-label="Certificate introduction">
+    <div class="wrap wrap--narrow">
+      <div class="certificate-frame cert-intro__frame" data-reveal-frame>
+        <div class="cert-intro__seal-mini" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F0D9A8" stroke-width="1.5"><path d="M12 21s-7-4.3-9.3-8.7C1.2 9 2.6 5.8 5.6 5.3A4.7 4.7 0 0 1 12 8a4.7 4.7 0 0 1 6.2-2.8c3 .8 4.2 4 2.6 7C18.9 16.6 12 21 12 21Z" stroke="currentColor"/></svg>
+        </div>
+        <p class="eyebrow">Certificate of Kinship</p>
+        <h2 class="h2 mt-sm">This certifies that the bond between</h2>
+        <p class="script mt-sm"><span data-brother-name>Zayan</span> &amp; <span class="script--pink" data-sister-name>Nisa</span></p>
+        <p class="lead mt-md">is hereby recognised as permanent, non-negotiable, and legally binding under the ancient laws of Sibling-hood &mdash; witnessed by every shared blanket fort, every stolen fry, and every 2am phone call.</p>
+        <div class="cert-intro__id">
+          <span>Certificate No. <b data-cert-id>BS-000001</b></span>
+          <span>Issued <b data-cert-date>Today</b></span>
+          <span>Term <b>Lifetime</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 4. PREAMBLE                                                    -->
+  <!-- ============================================================ -->
+  <section class="section preamble" id="preamble" aria-label="Preamble">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <p class="eyebrow" data-reveal>Preamble</p>
+      </div>
+      <p class="preamble__text" data-split-lines><span class="drop">W</span>e, the undersigned siblings, born of the same home if not always the same opinions, do hereby enter into this Agreement freely, lovingly, and with only minor eye-rolling. We recognise that we did not choose each other, and that this is precisely what makes the choosing that follows &mdash; every single day since &mdash; mean something.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5 & 6. BROTHER / SISTER SECTIONS                               -->
+  <!-- ============================================================ -->
+  <section class="section" id="brother" aria-label="The Brother">
+    <div class="wrap">
+      <div class="split person person--brother">
+        <div class="person__portrait" data-tilt>
+          <span class="pill person__tag">Party of the First Part</span>
+          <svg viewBox="0 0 300 400" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-label="Illustrated portrait of the brother">
+            <rect width="300" height="400" fill="none"/>
+            <circle cx="150" cy="150" r="66" fill="#21409A"/>
+            <path d="M40 400c6-100 46-160 110-160s104 60 110 160H40Z" fill="#2C4CB0"/>
+            <path d="M110 130c8 20 26 32 40 32s32-12 40-32" stroke="#FFF9F4" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="eyebrow">The Brother</p>
+          <h2 class="h1 person__name"><span data-brother-name>Zayan</span></h2>
+          <p class="subheading">Professional Annoyer, Unpaid Bodyguard, Permanent Ride Home.</p>
+          <p class="lead">Known for arriving fifteen minutes late with snacks, pretending not to care, and caring more than anyone. Certified in door-holding, Wi-Fi-password-remembering, and the fine art of the silent apology delivered via chocolate bar.</p>
+          <div class="person__traits">
+            <span class="pill">Overprotective</span>
+            <span class="pill">Terrible Jokes</span>
+            <span class="pill">Reliable</span>
+            <span class="pill">Secretly Soft</span>
+          </div>
+          <div class="person__stats">
+            <div class="person__stat"><b data-count="100">0</b><span>% Loyal</span></div>
+            <div class="person__stat"><b data-count="24">0</b><span>Hr On-Call</span></div>
+            <div class="person__stat"><b data-count="9">0</b>+<span>Rescue Missions</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sister" aria-label="The Sister">
+    <div class="wrap">
+      <div class="split split--reverse person person--sister">
+        <div class="person__portrait" data-tilt>
+          <span class="pill person__tag">Party of the Second Part</span>
+          <svg viewBox="0 0 300 400" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-label="Illustrated portrait of the sister">
+            <circle cx="150" cy="150" r="66" fill="#C9296A"/>
+            <path d="M60 400c-4-70 6-110 22-140-10 40-6 76 12 82 8-56 8-100 56-100s48 44 56 100c18-6 22-42 12-82 16 30 26 70 22 140H60Z" fill="#FF4D88"/>
+            <path d="M110 130c8 20 26 32 40 32s32-12 40-32" stroke="#FFF9F4" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="eyebrow">The Sister</p>
+          <h2 class="h1 person__name"><span data-sister-name>Nisa</span></h2>
+          <p class="subheading">Chief Wardrobe Officer, Emotional Support Human, Master Negotiator.</p>
+          <p class="lead">Known for borrowing things without asking and returning them better than she found them. Fluent in sarcasm, expert in reading rooms, and holder of every embarrassing childhood photo &mdash; used only in cases of extreme leverage.</p>
+          <div class="person__traits">
+            <span class="pill pill--blue">Fiercely Loyal</span>
+            <span class="pill pill--blue">Excellent Taste</span>
+            <span class="pill pill--blue">Sharp-Tongued</span>
+            <span class="pill pill--blue">All Heart</span>
+          </div>
+          <div class="person__stats">
+            <div class="person__stat"><b data-count="100">0</b><span>% Honest</span></div>
+            <div class="person__stat"><b data-count="365">0</b><span>Days a Year Right</span></div>
+            <div class="person__stat"><b data-count="12">0</b>+<span>Wardrobe Saves</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 7. DECLARATION                                                 -->
+  <!-- ============================================================ -->
+  <section class="section declaration" id="declaration" aria-label="Joint declaration">
+    <div class="wrap wrap--narrow">
+      <svg class="declaration__ring" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" stroke="#D6A84F" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <path d="M60 34a26 26 0 1 1 0 52 26 26 0 0 1 0-52Z" stroke="#FF4D88" stroke-width="1.5"/>
+      </svg>
+      <p class="eyebrow" data-reveal>Joint Declaration</p>
+      <h2 class="h2 mt-sm" data-split-lines>We hereby declare that no matter the distance, the decade, or the argument over the last slice of cake, we remain each other's first call, last defence, and forever favourite.</h2>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 8. RIGHTS OF SISTER                                            -->
+  <!-- ============================================================ -->
+  <section class="section" id="rights" aria-label="Rights of the sister">
+    <div class="wrap">
+      <div class="section__head list-section__head">
+        <p class="eyebrow">Article I</p>
+        <h2 class="h2">Rights of the Sister</h2>
+      </div>
+      <div class="grid-cards grid-cards--3">
+        <article class="clause-card" data-reveal>
+          <span class="clause-card__num">Right I</span>
+          <h3 class="card__title">Unlimited Emotional Support</h3>
+          <p>The right to call at any hour, for any reason, including but not limited to existential crises and outfit approval.</p>
+        </article>
+        <article class="clause-card" data-reveal>
+          <span class="clause-card__num">Right II</span>
+          <h3 class="card__title">Free Wardrobe Access</h3>
+          <p>The right to borrow anything from his closet without notice, and to deny it later with a straight face.</p>
+        </article>
+        <article class="clause-card" data-reveal>
+          <span class="clause-card__num">Right III</span>
+          <h3 class="card__title">Guaranteed Pickup Service</h3>
+          <p>The right to a ride home at any hour, no questions asked, minimal commentary about the time.</p>
+        </article>
+        <article class="clause-card" data-reveal>
+          <span class="clause-card__num">Right IV</span>
+          <h3 class="card__title">Final Say on Arguments</h3>
+          <p>The right to be right approximately 90% of the time, and to never let the other 10% be mentioned again.</p>
+        </article>
+        <article class="clause-card" data-reveal>
+          <span class="clause-card__num">Right V</span>
+          <h3 class="card__title">Public Bragging Rights</h3>
+          <p>The right to introduce him proudly to friends, and to complain about him privately five minutes later.</p>
+        </article>
+        <article class="clause-card" data-reveal>
+          <span class="clause-card__num">Right VI</span>
+          <h3 class="card__title">Lifetime Protection Detail</h3>
+          <p>The right to a personal bodyguard for every questionable date, decision, and dance floor.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 9. BROTHER PROMISES                                            -->
+  <!-- ============================================================ -->
+  <section class="section" id="promises" aria-label="Brother's promises">
+    <div class="wrap">
+      <div class="section__head list-section__head">
+        <p class="eyebrow">Article II</p>
+        <h2 class="h2">Promises of the Brother</h2>
+      </div>
+      <div class="grid-cards grid-cards--3">
+        <article class="card" data-reveal data-tilt>
+          <div class="card__icon" aria-hidden="true">🛡️</div>
+          <h3 class="card__title">I promise to show up</h3>
+          <p>At every recital, breakup, breakdown, and 3am airport pickup, without being asked twice.</p>
+        </article>
+        <article class="card" data-reveal data-tilt>
+          <div class="card__icon" aria-hidden="true">🤐</div>
+          <h3 class="card__title">I promise to keep the secret</h3>
+          <p>The real one. The one Mum still doesn't know about. It goes with me to the grave.</p>
+        </article>
+        <article class="card" data-reveal data-tilt>
+          <div class="card__icon" aria-hidden="true">😂</div>
+          <h3 class="card__title">I promise to embarrass you</h3>
+          <p>Lovingly, occasionally, and always at the exact moment you're trying to look cool.</p>
+        </article>
+        <article class="card" data-reveal data-tilt>
+          <div class="card__icon" aria-hidden="true">🚗</div>
+          <h3 class="card__title">I promise unlimited rides</h3>
+          <p>To the airport, to the ex's house to collect your things, and everywhere in between.</p>
+        </article>
+        <article class="card" data-reveal data-tilt>
+          <div class="card__icon" aria-hidden="true">🥇</div>
+          <h3 class="card__title">I promise to defend you</h3>
+          <p>Against anyone who isn't me. I reserve exclusive rights to give you a hard time.</p>
+        </article>
+        <article class="card" data-reveal data-tilt>
+          <div class="card__icon" aria-hidden="true">❤️</div>
+          <h3 class="card__title">I promise to never stop</h3>
+          <p>Not when we're eighty. Not ever. This clause has no expiry date.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 10. CUTE & FUNNY CLAUSES                                        -->
+  <!-- ============================================================ -->
+  <section class="section" id="clauses" aria-label="Cute and funny clauses">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <p class="eyebrow">Article III</p>
+        <h2 class="h2">Additional Clauses</h2>
+        <p class="lead">The fine print. Read carefully. Binding regardless of whether either party actually reads it.</p>
+      </div>
+      <div class="stack" id="clauseAccordion">
+        <details class="clause-card" data-reveal open>
+          <summary class="card__title">Clause 7 — The Fry Clause</summary>
+          <p class="mt-sm">Sister may take fries from Brother's plate without penalty, apology, or prior notice. Brother forfeits all rights to complain after the third occurrence.</p>
+        </details>
+        <details class="clause-card" data-reveal>
+          <summary class="card__title">Clause 12 — The Playlist Clause</summary>
+          <p class="mt-sm">Any song played on a shared car ride becomes permanently associated with both parties, regardless of either party's actual music taste.</p>
+        </details>
+        <details class="clause-card" data-reveal>
+          <summary class="card__title">Clause 15 — The Group Chat Clause</summary>
+          <p class="mt-sm">All embarrassing childhood photos remain in circulation indefinitely, to be deployed strategically during family gatherings.</p>
+        </details>
+        <details class="clause-card" data-reveal>
+          <summary class="card__title">Clause 18 — The Last Word Clause</summary>
+          <p class="mt-sm">Every argument officially ends in a draw, even when one party is clearly, objectively correct.</p>
+        </details>
+        <details class="clause-card" data-reveal>
+          <summary class="card__title">Clause 21 — The Snack Tax</summary>
+          <p class="mt-sm">A 10% snack tax applies whenever one sibling opens food in view of the other. Non-negotiable, strictly enforced.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 11. LIFETIME PRAYER                                            -->
+  <!-- ============================================================ -->
+  <section class="section" id="prayer-section" aria-label="Lifetime prayer">
+    <div class="wrap">
+      <div class="prayer" data-reveal-frame>
+        <div class="prayer__stars bg-layer" id="prayerStars" aria-hidden="true"></div>
+        <div class="content-layer">
+          <p class="eyebrow">A Lifetime Prayer</p>
+          <h2 class="h2 mt-sm">For My Sibling</h2>
+          <p class="mt-md" data-split-lines>May your days be easy and your people be kind. May you always find your way back home, and always find me on the other end of the phone. May we grow older but never grow apart &mdash; two branches, one root, forever the same heart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 12. FINAL DECLARATION                                          -->
+  <!-- ============================================================ -->
+  <section class="section final-decl" id="final-declaration" aria-label="Final declaration">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow" data-reveal>In Witness Whereof</p>
+      <p class="final-decl__text mt-sm" data-split-lines>Both parties, being of sound mind and questionable humour, hereby agree to uphold this Agreement for the remainder of their natural lives, and to keep loving each other well past the point either of them would ever admit out loud.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 13. SIGNATURE SECTION                                          -->
+  <!-- ============================================================ -->
+  <section class="section signatures" id="signatures" aria-label="Signatures">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <p class="eyebrow">Executed &amp; Signed</p>
+        <h2 class="h2">The Signatures</h2>
+      </div>
+      <div class="signature-block">
+        <div class="signature-pad">
+          <div class="signature-pad__line"><span class="script" data-signature="brother"><span data-brother-name>Zayan</span></span></div>
+          <span class="signature-pad__label">The Brother</span>
+        </div>
+        <div class="signature-pad">
+          <div class="signature-pad__line"><span class="script script--pink" data-signature="sister"><span data-sister-name>Nisa</span></span></div>
+          <span class="signature-pad__label">The Sister</span>
+        </div>
+      </div>
+      <p class="signature-date" data-cert-date-2>Signed today, and every day after.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 14. LIFETIME SEAL                                              -->
+  <!-- ============================================================ -->
+  <section class="section seal-section" id="seal" aria-label="Seal the agreement">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow" data-reveal>The Final Step</p>
+      <h2 class="h2 mt-sm" data-reveal>Press the Seal to Make It Official</h2>
+
+      <div class="mt-lg">
+        <div class="seal" id="waxSeal" role="button" tabindex="0" aria-pressed="false" aria-label="Press to seal the agreement">
+          <div class="seal__glow" aria-hidden="true"></div>
+          <div class="seal__body">
+            <div class="seal__ring" aria-hidden="true"></div>
+            <span class="seal__initials" aria-hidden="true"><span data-brother-initial>Z</span>&amp;<span data-sister-initial>A</span></span>
+          </div>
+        </div>
+        <p class="seal__caption" id="sealCaption">Tap the seal to bind the agreement, officially</p>
+        <p class="seal-id" id="sealId">Sealed &mdash; Certificate <span data-cert-id-2>BS-000001</span> &mdash; <span data-cert-date-3>Today</span></p>
+      </div>
+      <p class="seal-section__hint">Best experienced with someone who annoys you exactly the right amount.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- 15. FOOTER                                                     -->
+<!-- ============================================================ -->
+<footer class="footer" aria-label="Footer">
+  <div class="wrap">
+    <p class="footer__mark">B &amp; S, Forever</p>
+    <p class="lead" style="max-width:480px;margin-inline:auto;">This certificate is non-transferable, unconditional, and valid in every timezone, argument, and decade to come.</p>
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <a href="#hero">Top</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#rights">Rights</a>
+      <a href="#clauses">Clauses</a>
+      <a href="#seal">Seal It</a>
+    </nav>
+    <p class="footer__meta">&copy; <span id="year"></span> The Brother–Sister Lifetime Agreement &mdash; Crafted with love (and mild sibling rivalry).</p>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- VENDOR LIBRARIES (CDN)                                         -->
+<!-- ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+
+<!-- ============================================================ -->
+<!-- APP MODULES                                                    -->
+<!-- ============================================================ -->
+<script src="js/utils.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/signature.js"></script>
+<script src="js/gsap.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

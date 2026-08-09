@@ -1,0 +1,99 @@
+/* ==========================================================================
+   VARIABLES — Design Tokens
+   Brother–Sister Lifetime Agreement
+   ========================================================================== */
+
+:root {
+  /* ---- Core palette (from brief) ---- */
+  --color-bg:          #FFF9F4;
+  --color-cream:       #FFF8F2;
+  --color-white:       #FFFFFF;
+  --color-blue:        #21409A;
+  --color-pink:        #FF4D88;
+  --color-gold:        #D6A84F;
+
+  /* ---- Derived shades for depth ---- */
+  --color-ink:         #2A2440;      /* deep plum-navy for body copy */
+  --color-ink-soft:    #5B5570;
+  --color-blue-deep:   #142B6E;
+  --color-blue-soft:   #6C82C4;
+  --color-pink-soft:   #FFB4CE;
+  --color-pink-deep:   #C9296A;
+  --color-gold-light:  #F0D9A8;
+  --color-gold-deep:   #A9793A;
+  --color-paper:       #FFFCF8;
+  --color-paper-shadow: #E7D9C4;
+
+  /* ---- Gradients ---- */
+  --gradient-hero: radial-gradient(120% 120% at 50% 0%, #FFFDF9 0%, #FFF3E4 38%, #FDE7EF 68%, #F3E3EF 100%);
+  --gradient-gold: linear-gradient(120deg, #A9793A 0%, #D6A84F 28%, #F5E3B3 50%, #D6A84F 72%, #A9793A 100%);
+  --gradient-ribbon-blue: linear-gradient(160deg, #2C4CB0 0%, #21409A 55%, #142B6E 100%);
+  --gradient-ribbon-pink: linear-gradient(160deg, #FF74A3 0%, #FF4D88 55%, #C9296A 100%);
+  --gradient-seal: radial-gradient(circle at 32% 28%, #FF7DA1 0%, #C9296A 45%, #7E1A45 100%);
+  --gradient-veil: linear-gradient(180deg, rgba(255,249,244,0) 0%, rgba(255,249,244,0.9) 100%);
+
+  /* ---- Typography ---- */
+  --font-heading:    'Cormorant Garamond', serif;
+  --font-subheading: 'Playfair Display', serif;
+  --font-body:       'Poppins', sans-serif;
+  --font-script:     'Great Vibes', cursive;
+
+  --fs-display: clamp(3.2rem, 8vw, 7.5rem);
+  --fs-h1:      clamp(2.4rem, 5.5vw, 4.6rem);
+  --fs-h2:      clamp(1.9rem, 4vw, 3.2rem);
+  --fs-h3:      clamp(1.4rem, 2.6vw, 2rem);
+  --fs-lead:    clamp(1.05rem, 1.6vw, 1.35rem);
+  --fs-body:    1rem;
+  --fs-small:   0.85rem;
+  --fs-script:  clamp(2.4rem, 5vw, 4rem);
+
+  /* ---- Spacing (Apple-level generosity) ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.85rem;
+  --space-sm:  1.5rem;
+  --space-md:  2.5rem;
+  --space-lg:  4.5rem;
+  --space-xl:  7rem;
+  --space-2xl: 10rem;
+  --space-3xl: 14rem;
+
+  --section-pad-y: clamp(5rem, 12vw, 10rem);
+  --content-max: 1180px;
+  --content-narrow: 760px;
+
+  /* ---- Radii & Borders ---- */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 34px;
+  --radius-full: 999px;
+  --border-hairline: 1px solid rgba(42, 36, 64, 0.09);
+  --border-gold: 1.5px solid rgba(214, 168, 79, 0.55);
+
+  /* ---- Shadows ---- */
+  --shadow-soft: 0 10px 40px -12px rgba(42, 36, 64, 0.14);
+  --shadow-card: 0 24px 60px -20px rgba(42, 36, 64, 0.22);
+  --shadow-gold-glow: 0 0 0 1px rgba(214,168,79,0.35), 0 18px 50px -18px rgba(214,168,79,0.55);
+  --shadow-pink-glow: 0 12px 34px -10px rgba(255, 77, 136, 0.45);
+  --shadow-blue-glow: 0 12px 34px -10px rgba(33, 64, 154, 0.45);
+
+  /* ---- Motion ---- */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.35s;
+  --dur-med: 0.7s;
+  --dur-slow: 1.4s;
+
+  /* ---- Layers ---- */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-nav: 500;
+  --z-cursor: 900;
+  --z-loader: 1000;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-pad-y: clamp(3.5rem, 14vw, 6rem);
+  }
+}
